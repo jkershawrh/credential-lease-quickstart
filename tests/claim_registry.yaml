@@ -1,0 +1,56 @@
+# Claim registry — public claims this repo may make, and their evidence.
+
+claims:
+  - claim: >
+      Registration refuses credential values loudly (value/secret/api_key/
+      token/password fields) and the refusal is journaled — the registry
+      can never become a place credentials live.
+    evidence: tests/unit/test_lease.py
+    state: verified
+
+  - claim: >
+      The four states (OK, RENEW_SOON, EXPIRED, UNKNOWN_EXPIRY) are
+      computed from the recorded expiry and rotation window, and
+      UNKNOWN_EXPIRY outranks EXPIRED in the risk order.
+    evidence: tests/unit/test_lease.py
+    state: verified
+
+  - claim: >
+      Renewals are recorded with actor and history; revocations keep the
+      lease on record while removing it from live-risk counts.
+    evidence: tests/unit/test_lease.py
+    state: verified
+
+  - claim: >
+      The risk report answers the incident question (what exists, who
+      owns it, when it dies, which are dead) with orphans and unknown
+      expiries ranked first — verified over HTTP alongside metrics
+      exports.
+    evidence: tests/integration/test_registry.py
+    state: verified
+
+  - claim: >
+      Fingerprints identify a credential across registrations without
+      storing anything usable.
+    evidence: tests/unit/test_lease.py
+    state: verified
+
+  - claim: >
+      Registering the fleet's existing credentials requires no manual
+      survey — the registry discovers them.
+    evidence: null
+    state: unverified
+    note: >
+      False, and stated: discovery is a scanner/connector problem (the
+      cloud key-discovery work is a separate effort); this registry is
+      the accounting layer records are filed into. Do not present it as
+      an inventory scanner.
+
+  - claim: >
+      The registry reduces credential incidents (fewer dark expiries,
+      faster response).
+    evidence: null
+    state: unverified
+    note: >
+      Plausible and unproven: no evaluation with a human baseline
+      exists. Do not quote as a benefit until measured.

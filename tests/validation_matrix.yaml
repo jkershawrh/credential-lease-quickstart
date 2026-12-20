@@ -1,0 +1,37 @@
+stages:
+  - stage: stage_0_contracts
+    description: The OpenAPI contract is loadable, declares the value-refusal 400, and the risk-report ordering
+    evidence:
+      - tests/contracts/test_openapi_compliance.py
+    state: green
+
+  - stage: stage_2_unit
+    description: >
+      The four states and their rank; the value-refusal rule; fingerprint
+      identity; recorded renewals; orphan ranking; the incident question.
+    evidence:
+      - tests/unit/test_lease.py
+    state: green
+
+  - stage: stage_3_integration
+    description: >
+      The full lifecycle over HTTP: refused value registration, dark and
+      near leases, recorded renewal, the worst-first risk report, metrics,
+      and revocation.
+    evidence:
+      - tests/integration/test_registry.py
+    state: green
+
+  - stage: stage_5_publication
+    description: README documents the env contract, states limits, and carries no credentials
+    evidence:
+      - tests/publication/test_readme.py
+    state: green
+
+  - stage: stage_4_benchmarks
+    description: >
+      Empty until a baseline exists: report query latency over a large
+      lease table is the metric that matters before any production claim.
+    evidence:
+      - tests/benchmark_rubric.yaml
+    state: red

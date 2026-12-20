@@ -1,0 +1,9 @@
+# Policy: the risk model's defaults. Every value here is a documented
+# default, not a law — each lease can carry its own rotation window.
+
+default_rotation_window_days: 14
+
+# The registry is loaded with an example lease at startup when
+# LEASE_DEMO_SEED=true, mirroring the measured failure it exists for:
+# a standing shared credential with UNKNOWN expiry.
+seed_examples: false
