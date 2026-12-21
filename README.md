@@ -1,4 +1,5 @@
 # No Credential Goes Dark
+> ✅ Published on [docs.redhat.com/learn/ai-quickstarts](https://www.docs.redhat.com/learn/ai-quickstarts) — part of the **Red Hat AI Quickstart** catalog. Source: `rhpds/showroom` via `ai-quickstart-pub`.
 
 Register every credential with owner and expiry — orphans and unknown expiries surface first so rotations are planned, not panicked.
 
