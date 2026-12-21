@@ -1,0 +1,23 @@
+replicaCount: 1
+image:
+  repository: credential-lease
+  tag: latest
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 8080
+policy:
+  config: |
+    default_rotation_window_days: 14
+    seed_examples: false
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+route:
+  enabled: true
+  tls:
+    termination: edge

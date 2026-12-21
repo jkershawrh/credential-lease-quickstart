@@ -1,0 +1,10 @@
+apiVersion: v2
+name: credential-lease
+description: Credential lease registry — dark-date expiries and orphaned keys surface first
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+maintainers:
+  - name: praxis-lab factory
+    url: https://github.com/jkershawrh/praxis-lab
+keywords: [security, credential-hygiene, openshift, quickstart]
